@@ -11,6 +11,7 @@ Sun::Sun()
     movie = new QMovie(":/images/Sun.gif");
     movie->start();
     setAcceptedMouseButtons(Qt::LeftButton);
+    sound=new Sound(":/audios/sunclick.wav");
 }
 
 Sun::Sun(QPointF pos)
@@ -23,6 +24,7 @@ Sun::Sun(QPointF pos)
     movie = new QMovie(":/images/Sun.gif");
     movie->start();
     setAcceptedMouseButtons(Qt::LeftButton);
+    sound=new Sound(":/audios/sunclick.wav");
 }
 
 Sun::~Sun()
@@ -49,7 +51,9 @@ void Sun::mousePressEvent(QGraphicsSceneMouseEvent *event)
     Shop *shop = qgraphicsitem_cast<Shop *>(scene()->items(QPointF(300, 15))[0]);
     shop->sun += 25;
     counter = time;
+    sound->playOnlyOne();
     event->setAccepted(true);
+
 }
 
 void Sun::advance(int phase)
@@ -57,6 +61,7 @@ void Sun::advance(int phase)
     if (!phase)
         return;
     update();
+
     if (++counter >= time)
         delete this;
     else if (y() < dest.y())

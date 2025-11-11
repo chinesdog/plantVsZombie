@@ -1,9 +1,10 @@
 #include "mower.h"
-
+#include "utils.h"
 Mower::Mower()
 {
     flag = false;
     speed = 270.0 * 33 / 1000;
+    sound=new Sound(":/audios/car.wav");
 }
 
 QRectF Mower::boundingRect() const
@@ -29,9 +30,11 @@ void Mower::advance(int phase)
     if (!phase)
         return;
     update();
+
     QList<QGraphicsItem *> items = collidingItems();
     if (!items.empty())
     {
+        if(sound!=nullptr) sound->playOnlyOne();
         flag = true;
         foreach (QGraphicsItem *item, items)
         {

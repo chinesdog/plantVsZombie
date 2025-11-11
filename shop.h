@@ -13,7 +13,7 @@
 #include "potatomine.h"
 #include "repeater.h"
 #include "basiczombie.h"
-
+#include "threepeater.h"
 class Shop : public Other
 {
 public:

@@ -45,5 +45,10 @@
         <file>images/ScreenZombieAttack.gif</file>
         <file>images/ScreenZombieWalk.gif</file>
         <file>images/ZombiesWon.png</file>
+        <file>images/Threepeater.gif</file>
+        <file>audios/bomb.wav</file>
+        <file>audios/bucket.wav</file>
+        <file>audios/car.wav</file>
+        <file>audios/sunclick.wav</file>
     </qresource>
 </RCC>

@@ -431,3 +431,4 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
 2. 在不支持可视化编程的框架下如何高效开发？
 
    必须对`Qt`有较深入了解，并且对每个物体的坐标心中有数，反复调试。
+

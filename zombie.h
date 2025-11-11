@@ -5,15 +5,19 @@
 #include <QGraphicsItem>
 #include <QPainter>
 #include <QMovie>
-
+#include<QList>
 class Zombie : public QGraphicsItem
 {
 public:
-    int hp;
+    int hp;//僵尸血量
     int atk;
-    int state;
-    qreal speed;
+    int state;//行进状态
+    int stage;//僵尸阶段
+    qreal speed;//行进速度
+    QString name;//僵尸名字
+    QMap<int,QString>zomImg;
     enum { Type = UserType + 2};
+    enum {attack,move,die,hurt,droped};
     Zombie();
     ~Zombie() override;
     QRectF boundingRect() const override;
@@ -25,6 +29,7 @@ public:
 protected:
     QMovie *movie;
     QMovie *head;
+
 };
 
 #endif // ZOOMBIE_H

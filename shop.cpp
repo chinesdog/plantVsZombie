@@ -1,8 +1,12 @@
 #include "shop.h"
 
+
+
+
+
 Shop::Shop()
 {
-    sun = 200;
+    sun = 500;
     counter = 0;
     time = int(7.0 * 1000 / 33);
     Card *card = nullptr;
@@ -56,7 +60,7 @@ void Shop::addPlant(QString s, QPointF pos)
     case 0:
         plant = new SunFlower; break;
     case 1:
-        plant = new Peashooter; break;
+        plant = new Threeepeater; break;
     case 2:
         plant = new CherryBomb; break;
     case 3:

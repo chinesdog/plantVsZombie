@@ -7,6 +7,9 @@ Zombie::Zombie()
     movie = head = nullptr;
     hp = atk = state = 0;
     speed = 0.0;
+    name="";
+
+
 }
 
 Zombie::~Zombie()

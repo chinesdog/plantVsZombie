@@ -1,5 +1,13 @@
 #include "mainwindow.h"
-
+/**
+ * @brief MainWindow::MainWindow
+ * @param parent
+ * 窗口大小：900*600
+ * scene大小:900*600(不带边框)
+ * view大小:902*602
+ * view大小超过窗口大小会被裁剪
+ *
+ */
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
     qsrand(uint(QTime(0,0,0).secsTo(QTime::currentTime())));

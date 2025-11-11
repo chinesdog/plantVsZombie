@@ -2,13 +2,19 @@
 
 BasicZombie::BasicZombie()
 {
+
     hp = 270;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 4.7;
+    state=Zombie::move;
+
+    zomImg[attack]=":/images/ZombieAttack.gif";
     if (qrand() % 2)
-        setMovie(":/images/ZombieWalk1.gif");
+        zomImg[state]=":/images/ZombieWalk1.gif";
     else
-        setMovie(":/images/ZombieWalk2.gif");
+        zomImg[state]=":/images/ZombieWalk2.gif";
+
+    setMovie(zomImg[state]);
 }
 
 void BasicZombie::advance(int phase)
@@ -18,9 +24,9 @@ void BasicZombie::advance(int phase)
     update();
     if (hp <= 0)
     {
-        if (state < 2)
+        if (state!=Zombie::die)
         {
-            state = 2;
+            state = Zombie::die;
             setMovie(":/images/ZombieDie.gif");
             setHead(":/images/ZombieHead.gif");
         }
@@ -33,20 +39,17 @@ void BasicZombie::advance(int phase)
     {
         Plant *plant = qgraphicsitem_cast<Plant *>(items[0]);
         plant->hp -= atk;
-        if (state != 1)
+        if (state != Zombie::attack)
         {
-            state = 1;
-            setMovie(":/images/ZombieAttack.gif");
+            state = Zombie::attack;
+            setMovie(zomImg[state]);
         }
         return;
     }
-    if (state)
+    if (state!=Zombie::move)
     {
-        state = 0;
-        if (qrand() % 2)
-            setMovie(":/images/ZombieWalk1.gif");
-        else
-            setMovie(":/images/ZombieWalk2.gif");
+        state = Zombie::move;
+        setMovie(zomImg[state]);
     }
     setX(x() - speed);
 }

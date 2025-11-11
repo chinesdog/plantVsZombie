@@ -3,7 +3,7 @@
 
 #include "zombie.h"
 #include "plant.h"
-
+#include "basiczombie.h"
 class ScreenZombie : public Zombie
 {
 public:

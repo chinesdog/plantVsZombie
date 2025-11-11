@@ -4,11 +4,13 @@
 Plant::Plant()
 {
     movie = nullptr;
+    sound = nullptr;
     atk = counter = state = time = 0;
 }
 
 Plant::~Plant()
 {
+
     delete movie;
 }
 
@@ -42,3 +44,5 @@ void Plant::setMovie(QString path)
     movie = new QMovie(path);
     movie->start();
 }
+
+

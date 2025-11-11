@@ -3,7 +3,8 @@
 
 #include "plant.h"
 #include "zombie.h"
-
+#include<utils.h>
+#include "sound.h"
 class CherryBomb : public Plant
 {
 public:

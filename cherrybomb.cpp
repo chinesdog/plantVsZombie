@@ -4,7 +4,9 @@ CherryBomb::CherryBomb()
 {
     atk = 1800;
     hp = 300;
+
     setMovie(":/images/CherryBomb.gif");
+    sound=new Sound(":/audios/bomb.wav");
 }
 
 QRectF CherryBomb::boundingRect() const
@@ -17,12 +19,15 @@ void CherryBomb::advance(int phase)
     if (!phase)
         return;
     update();
+
     if (hp <= 0)
         delete this;
     else if (state == 0 && movie->currentFrameNumber() == movie->frameCount() - 1)
     {
         state = 1;
+
         setMovie(":/images/Boom.gif");
+        sound->playOnlyOne();
         QList<QGraphicsItem *> items = collidingItems();
         foreach (QGraphicsItem *item, items)
         {

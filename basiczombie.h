@@ -7,6 +7,7 @@
 class BasicZombie : public Zombie
 {
 public:
+    const static int blood=270;
     BasicZombie();
     void advance(int phase) override;
 };

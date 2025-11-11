@@ -6,6 +6,7 @@ Pea::Pea(int attack, bool flag)
     snow = flag;
     atk = attack;
     speed = 360.0 * 33 / 1000;
+
 }
 
 QRectF Pea::boundingRect() const
@@ -23,7 +24,7 @@ void Pea::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidg
 bool Pea::collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const
 {
     Q_UNUSED(mode)
-    return other->type() == Zombie::Type && qFuzzyCompare(other->y(), y()) && qAbs(other->x() - x()) < 15;
+    return other->type() == Zombie::Type && qAbs(other->y()-y())<10 && qAbs(other->x() - x()) < 15;
 }
 
 void Pea::advance(int phase)
@@ -38,6 +39,11 @@ void Pea::advance(int phase)
         zombie->hp -= atk;
         if (snow && zombie->speed > 0.55)
             zombie->speed /= 2;
+        if(zombie->name=="bucket"&&zombie->stage!=Zombie::droped){
+            Sound *s=new Sound(":/audios/bucket.wav");
+            s->playOnlyOne();
+
+        }
         delete this;
         return;
     }

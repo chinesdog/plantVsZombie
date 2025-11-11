@@ -26,7 +26,10 @@ CONFIG += c++11
 
 SOURCES += \
         main.cpp \
+    sound.cpp \
     sunflower.cpp \
+    threepeater.cpp \
+    utils.cpp \
     zombie.cpp \
     plant.cpp \
     wallnut.cpp \
@@ -52,7 +55,10 @@ SOURCES += \
     screenzombie.cpp
 
 HEADERS += \
+    sound.h \
     sunflower.h \
+    threepeater.h \
+    utils.h \
     zombie.h \
     plant.h \
     wallnut.h \
@@ -88,3 +94,6 @@ RESOURCES += \
 
 RC_ICONS += \
     PVZ.ico
+
+DISTFILES += \
+    Grazy Dave.mp3

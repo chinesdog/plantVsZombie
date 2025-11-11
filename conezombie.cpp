@@ -1,10 +1,15 @@
 #include "conezombie.h"
 
+#include "utils.h"
+
 ConeZombie::ConeZombie()
 {
     hp = 640;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 4.7;
+
+    zomImg[move]=":/images/ConeZombieWalk.gif";
+    zomImg[attack]=":/images/ConeZombieAttack.gif";
     setMovie(":/images/ConeZombieWalk.gif");
 }
 
@@ -15,9 +20,9 @@ void ConeZombie::advance(int phase)
     update();
     if (hp <= 0)
     {
-        if (state < 2)
+        if (state!=die)
         {
-            state = 2;
+            state = die;
             setMovie(":/images/ZombieDie.gif");
             setHead(":/images/ZombieHead.gif");
         }
@@ -25,22 +30,29 @@ void ConeZombie::advance(int phase)
             delete this;
         return;
     }
+
+    if(hp<=BasicZombie::blood){
+        Utils::turnNormalZoombie(this);
+    }
+
+
+
     QList<QGraphicsItem *> items = collidingItems();
     if (!items.isEmpty())
     {
         Plant *plant = qgraphicsitem_cast<Plant *>(items[0]);
         plant->hp -= atk;
-        if (state != 1)
+        if (state != attack)
         {
-            state = 1;
-            setMovie(":/images/ConeZombieAttack.gif");
+            state = attack;
+            setMovie(zomImg[attack]);
         }
         return;
     }
-    if (state)
+    if (state!=move)
     {
-        state = 0;
-        setMovie(":/images/ConeZombieWalk.gif");
+        state = move;
+        setMovie(zomImg[move]);
     }
     setX(x() - speed);
 }

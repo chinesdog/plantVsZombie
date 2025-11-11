@@ -3,11 +3,12 @@
 
 #include "plant.h"
 #include "sun.h"
-
+#include<QSoundEffect>
 class SunFlower : public Plant
 {
 public:
     SunFlower();
+
     void advance(int phase) override;
 };
 
